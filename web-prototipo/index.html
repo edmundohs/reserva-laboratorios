@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disponibilidad de laboratorios · Reserva FIEE</title>
+  <meta name="description" content="Prototipo de la vista de disponibilidad y solicitud de reserva (CU-01 y CU-02).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__marca">
+      <span class="cabecera__logo" aria-hidden="true">R</span>
+      <div>
+        <p class="cabecera__titulo">Reserva de Laboratorios</p>
+        <p class="cabecera__sub">FIEE · UNI</p>
+      </div>
+    </div>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#contenido" aria-current="page">Disponibilidad</a></li>
+        <li><a href="#solicitudes">Mis solicitudes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <section aria-labelledby="titulo-vista">
+      <h1 id="titulo-vista">Disponibilidad de laboratorios</h1>
+      <p class="intro">Elige un laboratorio y una fecha para ver los horarios libres y solicitar tu reserva. El encargado la aprobará o rechazará.</p>
+
+      <form id="form-consulta" class="consulta" novalidate>
+        <fieldset>
+          <legend>Consulta</legend>
+          <div class="campo">
+            <label for="laboratorio">Laboratorio</label>
+            <select id="laboratorio" name="laboratorio" required></select>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+          <button type="submit" class="boton">Ver horarios</button>
+        </fieldset>
+        <p id="error-consulta" class="mensaje mensaje--error" role="alert" hidden></p>
+      </form>
+
+      <article id="resultado" aria-labelledby="titulo-resultado" hidden>
+        <header class="resultado__cab">
+          <h2 id="titulo-resultado"></h2>
+          <p id="detalle-lab" class="detalle"></p>
+        </header>
+
+        <p class="leyenda" aria-hidden="true">
+          <span class="chip chip--libre">Libre</span>
+          <span class="chip chip--ocupado">Ocupado</span>
+          <span class="chip chip--pendiente">Pendiente</span>
+        </p>
+
+        <table class="tabla">
+          <caption class="solo-lectores">Horarios del laboratorio seleccionado, de 7:00 a 22:00</caption>
+          <thead>
+            <tr>
+              <th scope="col">Horario</th>
+              <th scope="col">Estado</th>
+              <th scope="col"><span class="solo-lectores">Acción</span></th>
+            </tr>
+          </thead>
+          <tbody id="horarios"></tbody>
+        </table>
+      </article>
+
+      <p id="mensaje-global" class="mensaje mensaje--ok" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section id="solicitudes" aria-labelledby="titulo-solicitudes">
+      <h2 id="titulo-solicitudes">Mis solicitudes</h2>
+      <ul id="lista-solicitudes" class="solicitudes">
+        <li class="vacio">Aún no has solicitado ninguna reserva en esta sesión.</li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="confirmar" aria-labelledby="titulo-confirmar">
+    <form method="dialog" class="dialogo">
+      <h2 id="titulo-confirmar">Confirmar solicitud</h2>
+      <dl class="resumen">
+        <dt>Laboratorio</dt><dd id="c-lab"></dd>
+        <dt>Fecha</dt><dd id="c-fecha"></dd>
+        <dt>Horario</dt><dd id="c-hora"></dd>
+      </dl>
+      <p class="nota">Se registrará como <strong>pendiente</strong> hasta que el encargado decida.</p>
+      <div class="dialogo__acciones">
+        <button value="cancelar" class="boton boton--sec">Cancelar</button>
+        <button value="confirmar" class="boton" id="btn-confirmar">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="pie">
+    <p>Prototipo de interfaz · CIB02 Ingeniería de Software · Los datos son de ejemplo y no se guardan.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
