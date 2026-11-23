@@ -8,7 +8,7 @@ Los estudiantes no tienen una forma centralizada de saber qué laboratorios o eq
 
 ## Estado actual
 
-Fase de documentación y modelo de datos. El código de la aplicación se incorporará en las siguientes semanas.
+Documentación y modelo de datos completos. Proyecto base JavaFX configurado y compilando (Semana 11).
 
 ## Integrantes
 
@@ -25,6 +25,9 @@ Fase de documentación y modelo de datos. El código de la aplicación se incorp
 reserva-laboratorios/
 ├── README.md
 ├── .gitignore
+├── pom.xml                 Configuración Maven
+├── db.properties.example   Plantilla de conexión (la real no se versiona)
+├── src/                    Código de la aplicación (main y test)
 ├── docs/
 │   ├── backlog.md          Product backlog inicial
 │   ├── requisitos.md       Requisitos funcionales y no funcionales
@@ -34,6 +37,62 @@ reserva-laboratorios/
 │   └── img/
 │       └── casos-de-uso.png
 └── sql/                    Scripts de la base de datos, en orden numérico
+```
+## Requisitos previos
+
+| Herramienta | Versión | Para qué |
+|---|---|---|
+| JDK | 21 (LTS) | Compilar y ejecutar |
+| IntelliJ IDEA | 2025.3 (Community o Ultimate) | IDE del equipo |
+| Maven | 3.9 o superior (incluido en IntelliJ) | Construcción y dependencias |
+| SQL Server | 2019 o superior (Express sirve) | Base de datos `ReservaLab` |
+| SSMS | cualquier versión reciente | Ejecutar los scripts SQL |
+| Git | cualquier versión reciente | Control de versiones |
+
+## Cómo compilar y ejecutar
+
+1. **Clonar** el repositorio y abrirlo en IntelliJ (*File > Open* y elegir la carpeta que contiene `pom.xml`; confiar en el proyecto).
+   ```bash
+   git clone https://github.com/edmundohs/reserva-laboratorios.git
+   cd reserva-laboratorios
+   ```
+2. **Configurar el JDK 21** en IntelliJ: *File > Project Structure > Project > SDK = 21*. Esperar a que Maven descargue las dependencias (JavaFX 21, mssql-jdbc).
+3. **Crear la base de datos**: ejecutar en SSMS los scripts de `sql/` en orden (`00` a `03`, ver sección *Base de datos*).
+4. **Crear la configuración local**: copiar `db.properties.example` como `db.properties` en la raíz y escribir la cadena de conexión, el usuario y la clave de SQL Server. Este archivo está en `.gitignore` y **no se sube**.
+5. **Compilar** (desde la terminal de IntelliJ o desde el panel Maven):
+   ```bash
+   mvn clean compile
+   ```
+   Resultado esperado: `BUILD SUCCESS`.
+6. **Ejecutar las pruebas**:
+   ```bash
+   mvn test
+   ```
+7. **Ejecutar la aplicación**:
+   ```bash
+   mvn javafx:run
+   ```
+   Se abre la ventana *Reserva de Laboratorios y Equipos*. El botón **Probar conexión a SQL Server** lista los laboratorios activos; si `db.properties` falta o la base no está disponible, la ventana muestra el mensaje de error en lugar de cerrarse.
+
+### Problemas frecuentes
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| `release version 21 not supported` | IntelliJ o Maven usan otro JDK | Poner JDK 21 en *Project Structure* y en *Settings > Build Tools > Maven > Runtime* |
+| `Sin conexión: db.properties` | Falta el archivo local | Copiar `db.properties.example` como `db.properties` |
+| `Login failed for user` | Usuario o clave incorrectos, o autenticación SQL desactivada | Revisar `db.properties` y habilitar el modo mixto en SQL Server |
+| `TCP/IP connection failed` | SQL Server no escucha en el puerto 1433 | Habilitar TCP/IP en *SQL Server Configuration Manager* y reiniciar el servicio |
+
+## Arquitectura (MVC)
+
+```
+src/main/java/com/uni/reservalab/
+├── App.java            Punto de entrada JavaFX
+├── model/              Modelo: clases del dominio (Laboratorio)
+├── dao/                Acceso a datos: Conexion (JDBC) y DAO con PreparedStatement
+└── controller/         Controladores de las vistas
+src/main/resources/com/uni/reservalab/
+└── view/               Vistas FXML
 ```
 
 ## Flujo de ramas
