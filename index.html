@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2044">
+  <meta name="description" content="Prototipo de consulta y solicitud de reserva de laboratorios - ReservaLab UNI.">
+  <title>ReservaLab | Reserva de laboratorios</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header class="topbar">
+    <div class="brand" aria-label="ReservaLab, proyecto académico">
+      <span class="brand-mark" aria-hidden="true">R<span>·</span></span>
+      <div><strong>ReservaLab</strong><small>FIEE · UNI</small></div>
+    </div>
+    <div class="topbar-right">
+      <span class="demo-pill"><span class="demo-dot" aria-hidden="true"></span> Prototipo académico</span>
+      <span class="profile" aria-label="Rol simulado: estudiante"><span class="profile-icon" aria-hidden="true">E</span><span>Estudiante<small>Cuenta de demostración</small></span></span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación del prototipo">
+      <p class="sidebar-label">ESPACIO DE TRABAJO</p>
+      <nav aria-label="Secciones">
+        <a class="side-link active" href="#reservar"><span aria-hidden="true">▦</span> Nueva reserva</a>
+        <a class="side-link" href="#solicitudes"><span aria-hidden="true">◷</span> Mis solicitudes</a>
+        <a class="side-link" href="#informacion"><span aria-hidden="true">ⓘ</span> Sobre el sistema</a>
+      </nav>
+      <div class="side-note">
+        <div class="side-note-symbol" aria-hidden="true">✦</div>
+        <strong>Una mejor forma de organizar tus prácticas.</strong>
+        <p>Consulta horarios y registra solicitudes sin depender de hojas de cálculo.</p>
+      </div>
+      <p class="side-bottom">Ingeniería de Software · Semana 12</p>
+    </aside>
+
+    <main id="contenido" class="main-content">
+      <div class="page-head" id="reservar">
+        <div>
+          <p class="eyebrow">GESTIÓN DE LABORATORIOS <span aria-hidden="true">/</span> SOLICITUDES</p>
+          <h1>Reserva tu próximo espacio.</h1>
+          <p class="lead">Encuentra un laboratorio disponible y solicita el horario que necesitas para tu práctica o proyecto.</p>
+        </div>
+        <div class="head-decoration" aria-hidden="true"><span>⌁</span></div>
+      </div>
+
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Vista de demostración.</strong> Los laboratorios y horarios son ficticios. Las solicitudes se guardan únicamente en este navegador y <strong>no generan reservas reales</strong>.</p>
+      </div>
+
+      <section class="overview" aria-label="Resumen de la vista">
+        <article class="metric"><span class="metric-label">Laboratorios de muestra</span><strong id="lab-count">4</strong><small>Catálogo de ejemplo</small></article>
+        <article class="metric"><span class="metric-label">Franja de atención</span><strong>07:00–22:00</strong><small>Horario académico</small></article>
+        <article class="metric"><span class="metric-label">Tus solicitudes</span><strong id="request-count">0</strong><small>Registradas en esta demo</small></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel booking-panel" aria-labelledby="booking-title">
+          <div class="panel-head">
+            <div><span class="step-number">01</span><h2 id="booking-title">Nueva solicitud</h2></div>
+            <span class="panel-caption">RF-02 · CU-02</span>
+          </div>
+          <p class="panel-description">Selecciona el laboratorio, la fecha y la franja horaria. La solicitud quedará <strong>pendiente de aprobación</strong>.</p>
+          <form id="booking-form" novalidate>
+            <div class="form-field">
+              <label for="lab-select">Laboratorio <span aria-hidden="true">*</span></label>
+              <select id="lab-select" name="laboratorio" required aria-describedby="lab-hint"></select>
+              <small id="lab-hint">Selecciona uno de los laboratorios del catálogo ficticio.</small>
+            </div>
+            <div class="form-field">
+              <label for="booking-date">Fecha de la práctica <span aria-hidden="true">*</span></label>
+              <input id="booking-date" name="fecha" type="date" required>
+            </div>
+            <div class="field-row">
+              <div class="form-field">
+                <label for="start-time">Hora de inicio <span aria-hidden="true">*</span></label>
+                <select id="start-time" name="inicio" required></select>
+              </div>
+              <div class="form-field">
+                <label for="duration">Duración <span aria-hidden="true">*</span></label>
+                <select id="duration" name="duracion" required>
+                  <option value="1">1 hora</option>
+                  <option value="2">2 horas</option>
+                </select>
+              </div>
+            </div>
+            <div id="booking-summary" class="booking-summary" aria-live="polite"></div>
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            <button id="submit-booking" class="primary-btn" type="submit">Solicitar reserva <span aria-hidden="true">↗</span></button>
+            <p class="form-footer">Tu solicitud no será aprobada automáticamente. Un encargado deberá revisarla (RF-03).</p>
+          </form>
+        </section>
+
+        <section class="panel availability-panel" aria-labelledby="availability-title">
+          <div class="panel-head">
+            <div><span class="step-number">02</span><h2 id="availability-title">Disponibilidad</h2></div>
+            <span class="panel-caption">CU-01 · CU-07</span>
+          </div>
+          <p class="panel-description">Bloques de una hora para el laboratorio y la fecha seleccionados. Los horarios ocupados corresponden a reservas aprobadas de ejemplo.</p>
+          <div class="selected-lab" id="selected-lab" aria-live="polite"></div>
+          <div class="legend" aria-label="Leyenda de disponibilidad">
+            <span><i class="legend-dot free" aria-hidden="true"></i> Disponible</span>
+            <span><i class="legend-dot busy" aria-hidden="true"></i> Ocupado</span>
+            <span><i class="legend-dot chosen" aria-hidden="true"></i> Seleccionado</span>
+          </div>
+          <div class="slot-grid" id="slot-grid" role="group" aria-label="Horarios disponibles"></div>
+          <p class="availability-note">Los horarios disponibles se validan nuevamente en el servidor en una implementación real.</p>
+        </section>
+      </div>
+
+      <section class="panel requests-panel" id="solicitudes" aria-labelledby="requests-title">
+        <div class="panel-head">
+          <div><span class="step-number">03</span><h2 id="requests-title">Mis solicitudes de demostración</h2></div>
+          <span class="panel-caption">Estado inicial: Pendiente</span>
+        </div>
+        <div id="requests-list" class="requests-list" aria-live="polite"></div>
+      </section>
+
+      <section id="informacion" class="info-card" aria-labelledby="info-title">
+        <div><span class="info-kicker">CÓMO FUNCIONARÍA EN PRODUCCIÓN</span><h2 id="info-title">Una interfaz sencilla, con reglas en el servidor.</h2></div>
+        <p>En la solución propuesta, el navegador enviaría una petición HTTPS a <strong>ASP.NET Core MVC</strong>, que verificaría la identidad, la disponibilidad y los conflictos antes de registrar una solicitud en <strong>SQL Server</strong>. Esta maqueta aún no incorpora ese backend.</p>
+      </section>
+      <footer class="footer">ReservaLab · Prototipo de Ingeniería de Software (CIB02) · Facultad de Ingeniería Eléctrica y Electrónica, UNI</footer>
+    </main>
+  </div>
+</body>
+</html>
