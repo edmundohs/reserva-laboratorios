@@ -82,6 +82,7 @@ reserva-laboratorios/
 | `Sin conexión: db.properties` | Falta el archivo local | Copiar `db.properties.example` como `db.properties` |
 | `Login failed for user` | Usuario o clave incorrectos, o autenticación SQL desactivada | Revisar `db.properties` y habilitar el modo mixto en SQL Server |
 | `TCP/IP connection failed` | SQL Server no escucha en el puerto 1433 | Habilitar TCP/IP en *SQL Server Configuration Manager* y reiniciar el servicio |
+| `mvn` no se reconoce (PowerShell) | Maven no está instalado en el PATH de Windows | Usar el panel **Maven** de IntelliJ (*Lifecycle > clean, compile, test*), o instalar Maven 3.9 y agregar su carpeta `bin` al PATH |
 
 ## Arquitectura (MVC)
 
