@@ -1,0 +1,128 @@
+/* Estilos generales de la aplicación */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -color-primario: #8b1e2d;
+    -color-primario-oscuro: #6e1724;
+    -fx-accent: #8b1e2d;
+    -fx-focus-color: #8b1e2d;
+    -fx-faint-focus-color: transparent;
+}
+
+.fondo-login {
+    -fx-background-color: linear-gradient(to bottom right, #6e1724, #b53a4a);
+}
+
+.tarjeta-login {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 24, 0.2, 0, 6);
+}
+
+.titulo-login {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+}
+
+.subtitulo {
+    -fx-text-fill: #666666;
+}
+
+.seccion {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.error {
+    -fx-text-fill: #c62828;
+    -fx-min-height: 20px;
+}
+
+.barra {
+    -fx-background-color: -color-primario;
+}
+
+.titulo-barra {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.usuario-barra {
+    -fx-text-fill: white;
+}
+
+.boton-primario {
+    -fx-background-color: -color-primario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-primario:hover {
+    -fx-background-color: -color-primario-oscuro;
+}
+
+.boton-primario:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Colores de los horarios */
+.table-row-cell.fila-libre {
+    -fx-background-color: #e3f4e5;
+}
+
+.table-row-cell.fila-ocupado {
+    -fx-background-color: #f8d7da;
+}
+
+.table-row-cell.fila-pendiente {
+    -fx-background-color: #fff3cd;
+}
+
+.table-row-cell.fila-propia {
+    -fx-background-color: #cfe2ff;
+}
+
+.table-row-cell.fila-pasado {
+    -fx-background-color: #ececec;
+    -fx-opacity: 0.7;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: -color-primario;
+}
+
+.table-row-cell:filled:selected .text,
+.table-row-cell:filled:selected .label {
+    -fx-fill: white;
+    -fx-text-fill: white;
+}
+
+.leyenda {
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 10;
+    -fx-font-size: 12px;
+}
+
+.leyenda-libre {
+    -fx-background-color: #e3f4e5;
+}
+
+.leyenda-ocupado {
+    -fx-background-color: #f8d7da;
+}
+
+.leyenda-pendiente {
+    -fx-background-color: #fff3cd;
+}
+
+.leyenda-propia {
+    -fx-background-color: #cfe2ff;
+}
+
+.leyenda-pasado {
+    -fx-background-color: #ececec;
+}
