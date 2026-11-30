@@ -1,0 +1,5 @@
+# Copia este archivo como db.properties (en la raíz del proyecto) y ajusta los valores.
+# db.properties NO se sube al repositorio (está en .gitignore).
+db.url=jdbc:sqlserver://localhost:1433;databaseName=ReservaLab;encrypt=true;trustServerCertificate=true
+db.user=sa
+db.password=CAMBIAR_POR_TU_CLAVE

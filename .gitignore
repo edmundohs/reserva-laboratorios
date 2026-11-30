@@ -38,3 +38,5 @@ desktop.ini
 *.env
 application-local.properties
 secrets.*
+# ---- Configuracion local de base de datos ----
+db.properties
