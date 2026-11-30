@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="10"
+      fx:controller="com.uni.reservalab.controller.SolicitudesController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+    <Label fx:id="lblAlcance" styleClass="subtitulo"/>
+    <Label text="Solicitudes pendientes" styleClass="seccion"/>
+    <TableView fx:id="tblPendientes" VBox.vgrow="ALWAYS">
+        <placeholder>
+            <Label text="No hay solicitudes pendientes."/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="colPEstudiante" text="Estudiante" prefWidth="260"/>
+            <TableColumn fx:id="colPLaboratorio" text="Laboratorio" prefWidth="260"/>
+            <TableColumn fx:id="colPFecha" text="Fecha" prefWidth="110"/>
+            <TableColumn fx:id="colPHora" text="Horario" prefWidth="130"/>
+        </columns>
+    </TableView>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Actualizar" onAction="#actualizar"/>
+        <Button fx:id="btnRechazar" text="Rechazar..." onAction="#rechazar" disable="true"/>
+        <Button fx:id="btnAprobar" text="Aprobar" styleClass="boton-primario" onAction="#aprobar" disable="true"/>
+    </HBox>
+    <Label text="Historial de solicitudes atendidas" styleClass="seccion"/>
+    <TableView fx:id="tblAtendidas" VBox.vgrow="ALWAYS">
+        <placeholder>
+            <Label text="Todavía no hay solicitudes atendidas."/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="colAEstudiante" text="Estudiante" prefWidth="210"/>
+            <TableColumn fx:id="colALaboratorio" text="Laboratorio" prefWidth="210"/>
+            <TableColumn fx:id="colAFecha" text="Fecha" prefWidth="100"/>
+            <TableColumn fx:id="colAHora" text="Horario" prefWidth="120"/>
+            <TableColumn fx:id="colAEstado" text="Estado" prefWidth="100"/>
+            <TableColumn fx:id="colAMotivo" text="Motivo" prefWidth="300"/>
+        </columns>
+    </TableView>
+</VBox>
