@@ -12,11 +12,12 @@ import java.util.Properties;
 /**
  * Obtiene conexiones a SQL Server por JDBC (mssql-jdbc).
  * Los datos de conexión se leen del archivo local db.properties, que NO se versiona.
- * Se copia a partir de db.properties.example.
+ * Se copia a partir de db.properties.example. Con -Dreservalab.config=ruta se puede usar otro archivo.
  */
 public final class Conexion {
 
     public static final String ARCHIVO = "db.properties";
+    private static final int SEGUNDOS_ESPERA = 5;
 
     private Conexion() {
     }
@@ -30,12 +31,21 @@ public final class Conexion {
         return props;
     }
 
-    /** Abre una conexión usando db.properties del directorio de trabajo. */
-    public static Connection obtener() throws SQLException, IOException {
-        Properties p = cargarConfiguracion(Path.of(ARCHIVO));
-        return DriverManager.getConnection(
-                p.getProperty("db.url"),
-                p.getProperty("db.user"),
-                p.getProperty("db.password"));
+    /** Abre una conexión usando db.properties. */
+    public static Connection obtener() {
+        Path archivo = Path.of(System.getProperty("reservalab.config", ARCHIVO));
+        try {
+            Properties p = cargarConfiguracion(archivo);
+            DriverManager.setLoginTimeout(SEGUNDOS_ESPERA);
+            return DriverManager.getConnection(
+                    p.getProperty("db.url"),
+                    p.getProperty("db.user"),
+                    p.getProperty("db.password"));
+        } catch (IOException e) {
+            throw new DatosException("No se encontró el archivo " + archivo.toAbsolutePath()
+                    + ". Copia db.properties.example como db.properties y completa tus datos.", e);
+        } catch (SQLException e) {
+            throw DatosException.de(e);
+        }
     }
 }

@@ -1,9 +1,8 @@
 package com.uni.reservalab.model;
 
-/**
- * Modelo: un laboratorio reservable. Refleja la tabla Laboratorio de la base de datos.
- */
-public record Laboratorio(int id, String codigo, String nombre, String ubicacion, int capacidad) {
+/** Laboratorio reservable. Refleja la tabla Laboratorio (con el nombre de su encargado). */
+public record Laboratorio(int id, String codigo, String nombre, String ubicacion, int capacidad,
+                          int encargadoId, String encargadoNombre, boolean activo) {
 
     @Override
     public String toString() {
