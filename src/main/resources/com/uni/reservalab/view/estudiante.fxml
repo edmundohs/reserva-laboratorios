@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.uni.reservalab.controller.EstudianteController">
+    <top>
+        <HBox styleClass="barra" alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="10" right="16" bottom="10" left="16"/>
+            </padding>
+            <Label text="Reserva de Laboratorios" styleClass="titulo-barra"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblUsuario" styleClass="usuario-barra"/>
+            <Button text="Cerrar sesión" onAction="#cerrarSesion"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Disponibilidad y reserva">
+                <content>
+                    <VBox spacing="12">
+                        <padding>
+                            <Insets top="16" right="16" bottom="16" left="16"/>
+                        </padding>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Laboratorio:"/>
+                            <ComboBox fx:id="cboLaboratorio" prefWidth="300" onAction="#consultar"
+                                      promptText="Selecciona un laboratorio"/>
+                            <Label text="Fecha:">
+                                <HBox.margin>
+                                    <Insets left="12"/>
+                                </HBox.margin>
+                            </Label>
+                            <DatePicker fx:id="dpFecha" onAction="#consultar"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="Libre" styleClass="leyenda, leyenda-libre"/>
+                            <Label text="Ocupado" styleClass="leyenda, leyenda-ocupado"/>
+                            <Label text="Tu solicitud pendiente" styleClass="leyenda, leyenda-pendiente"/>
+                            <Label text="Tu reserva aprobada" styleClass="leyenda, leyenda-propia"/>
+                            <Label text="No disponible" styleClass="leyenda, leyenda-pasado"/>
+                        </HBox>
+                        <TableView fx:id="tblHorarios" VBox.vgrow="ALWAYS">
+                            <placeholder>
+                                <Label text="Elige un laboratorio y una fecha para ver los horarios."/>
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="colHora" text="Horario" prefWidth="200" sortable="false"/>
+                                <TableColumn fx:id="colEstado" text="Estado" prefWidth="260" sortable="false"/>
+                            </columns>
+                        </TableView>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label text="Selecciona un horario libre y presiona el botón."/>
+                            <Button fx:id="btnSolicitar" text="Solicitar reserva" styleClass="boton-primario"
+                                    onAction="#solicitar" disable="true"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="Mis reservas">
+                <content>
+                    <VBox spacing="12">
+                        <padding>
+                            <Insets top="16" right="16" bottom="16" left="16"/>
+                        </padding>
+                        <TableView fx:id="tblReservas" VBox.vgrow="ALWAYS">
+                            <placeholder>
+                                <Label text="Aún no tienes reservas."/>
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="colRFecha" text="Fecha" prefWidth="110"/>
+                                <TableColumn fx:id="colRHora" text="Horario" prefWidth="130"/>
+                                <TableColumn fx:id="colRLaboratorio" text="Laboratorio" prefWidth="260"/>
+                                <TableColumn fx:id="colREstado" text="Estado" prefWidth="110"/>
+                                <TableColumn fx:id="colRMotivo" text="Motivo del rechazo" prefWidth="330"/>
+                            </columns>
+                        </TableView>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Actualizar" onAction="#actualizarReservas"/>
+                            <Button fx:id="btnCancelar" text="Cancelar reserva" onAction="#cancelar" disable="true"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
