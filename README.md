@@ -14,10 +14,10 @@ Documentación y modelo de datos completos. **Aplicación de escritorio JavaFX f
 
 | Integrante | Aporte inicial al repositorio |
 |---|---|
-| _(completar nombre)_ | Configuración del repositorio: `.gitignore` y README |
-| _(completar nombre)_ | Backlog, requisitos y trazabilidad |
-| _(completar nombre)_ | Casos de uso y plan de fases |
-| _(completar nombre)_ | Modelo de datos (scripts SQL) |
+| Edmundo Mauro Huicho Saccsara | Configuración del repositorio: `.gitignore` y README |
+| Frank Alejandro Flores Gonzales | Backlog, requisitos y trazabilidad |
+| Jose Richard Quicaña Arbieto | Casos de uso y plan de fases |
+| Hugo Aron Velásquez Pérez | Modelo de datos (scripts SQL) |
 
 ## Estructura del repositorio
 
@@ -81,9 +81,10 @@ reserva-laboratorios/
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | `release version 21 not supported` | IntelliJ o Maven usan otro JDK | Poner JDK 21 en *Project Structure* y en *Settings > Build Tools > Maven > Runtime* |
-| `Sin conexión: db.properties` | Falta el archivo local | Copiar `db.properties.example` como `db.properties` |
+| `No se encontró el archivo db.properties` | Falta el archivo local | Copiar `db.properties.example` como `db.properties` |
 | `Login failed for user` | Usuario o clave incorrectos, o autenticación SQL desactivada | Revisar `db.properties` y habilitar el modo mixto en SQL Server |
 | `TCP/IP connection failed` | SQL Server no escucha en el puerto 1433 | Habilitar TCP/IP en *SQL Server Configuration Manager* y reiniciar el servicio |
+| `mvn` no se reconoce (PowerShell) | Maven no está instalado en el PATH de Windows | Usar el panel **Maven** de IntelliJ (*Lifecycle > clean, compile, test*), o instalar Maven 3.9 y agregar su carpeta `bin` al PATH |
 
 ## Usuarios de demostración
 
@@ -139,6 +140,7 @@ src/main/resources/com/uni/reservalab/
 La carpeta `web-prototipo` contiene el prototipo de la vista de disponibilidad (HTML, CSS y JavaScript). Se abre con doble clic en `index.html`; los datos son de ejemplo.
 
 La arquitectura web y la definición del stack están en [docs/arquitectura-y-stack.md](docs/arquitectura-y-stack.md). Corresponden a la exploración de la Tarea 12; la aplicación que se entrega es la de escritorio JavaFX descrita arriba.
+
 
 ## Flujo de ramas
 
