@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.uni.reservalab.controller.LaboratoriosController">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Laboratorios" styleClass="seccion"/>
+        <Region HBox.hgrow="ALWAYS"/><Button text="Actualizar" onAction="#actualizar"/></HBox>
+    <TableView fx:id="tblLaboratorios" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="190"/>
+            <TableColumn fx:id="colUbicacion" text="Ubicación" prefWidth="150"/>
+            <TableColumn fx:id="colCapacidad" text="Capacidad" prefWidth="90"/>
+            <TableColumn fx:id="colEncargado" text="Encargado" prefWidth="190"/>
+            <TableColumn fx:id="colActivo" text="Activo" prefWidth="70"/>
+        </columns>
+    </TableView>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints><ColumnConstraints minWidth="90"/><ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="90"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+        <Label text="Código" GridPane.rowIndex="0"/><TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Nombre" GridPane.columnIndex="2" GridPane.rowIndex="0"/><TextField fx:id="txtNombre" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Ubicación" GridPane.rowIndex="1"/><TextField fx:id="txtUbicacion" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Capacidad" GridPane.columnIndex="2" GridPane.rowIndex="1"/><TextField fx:id="txtCapacidad" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Encargado" GridPane.rowIndex="2"/><ComboBox fx:id="cmbEncargado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+    <HBox spacing="10"><Button text="Nuevo" onAction="#nuevo"/>
+        <Button fx:id="btnGuardar" text="Crear laboratorio" styleClass="boton-primario" onAction="#guardar"/>
+        <Button fx:id="btnEstado" text="Desactivar" disable="true" onAction="#cambiarEstado"/></HBox>
+</VBox>
