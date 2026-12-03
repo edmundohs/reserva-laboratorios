@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           styleClass="fondo-login" fx:controller="com.uni.reservalab.controller.LoginController">
+    <VBox styleClass="tarjeta-login" alignment="CENTER_LEFT" spacing="8" maxWidth="360" maxHeight="-Infinity">
+        <padding>
+            <Insets top="32" right="32" bottom="32" left="32"/>
+        </padding>
+        <Label text="Reserva de Laboratorios" styleClass="titulo-login"/>
+        <Label text="UNI - Facultad de Ingeniería Eléctrica y Electrónica" styleClass="subtitulo" wrapText="true"/>
+        <Label text="Correo institucional">
+            <VBox.margin>
+                <Insets top="16"/>
+            </VBox.margin>
+        </Label>
+        <TextField fx:id="txtCorreo" promptText="Tu correo institucional" onAction="#ingresar"/>
+        <Label text="Contraseña">
+            <VBox.margin>
+                <Insets top="4"/>
+            </VBox.margin>
+        </Label>
+        <PasswordField fx:id="txtClave" promptText="Tu contraseña" onAction="#ingresar"/>
+        <Label fx:id="lblError" styleClass="error" wrapText="true"/>
+        <Button fx:id="btnIngresar" text="Ingresar" defaultButton="true" maxWidth="Infinity"
+                styleClass="boton-primario" onAction="#ingresar"/>
+    </VBox>
+</StackPane>
