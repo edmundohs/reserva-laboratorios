@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.uni.reservalab.controller.EquiposController">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Equipos" styleClass="seccion"/>
+        <Label text="Laboratorio:"/><ComboBox fx:id="cmbLaboratorio" prefWidth="260"/>
+        <Region HBox.hgrow="ALWAYS"/><Button text="Actualizar" onAction="#actualizar"/></HBox>
+    <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS">
+        <columns><TableColumn fx:id="colCodigo" text="Código" prefWidth="140"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="320"/>
+            <TableColumn fx:id="colActivo" text="Activo" prefWidth="100"/></columns>
+    </TableView>
+    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Código"/><TextField fx:id="txtCodigo" prefWidth="150"/>
+        <Label text="Nombre"/><TextField fx:id="txtNombre" HBox.hgrow="ALWAYS"/></HBox>
+    <HBox spacing="10"><Button text="Nuevo" onAction="#nuevo"/>
+        <Button fx:id="btnGuardar" text="Crear equipo" styleClass="boton-primario" onAction="#guardar"/>
+        <Button fx:id="btnEstado" text="Desactivar" disable="true" onAction="#cambiarEstado"/></HBox>
+</VBox>
