@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.uni.reservalab.controller.ReportesController">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+    <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Uso de laboratorios" styleClass="seccion"/>
+        <Region HBox.hgrow="ALWAYS"/><Label text="Desde"/><DatePicker fx:id="dpDesde"/>
+        <Label text="Hasta"/><DatePicker fx:id="dpHasta"/><Button text="Generar" styleClass="boton-primario" onAction="#generar"/></HBox>
+    <TableView fx:id="tblUso" VBox.vgrow="ALWAYS">
+        <columns><TableColumn fx:id="colLaboratorio" text="Laboratorio" prefWidth="220"/>
+            <TableColumn fx:id="colAprobadas" text="Aprobadas" prefWidth="90"/>
+            <TableColumn fx:id="colPendientes" text="Pendientes" prefWidth="90"/>
+            <TableColumn fx:id="colRechazadas" text="Rechazadas" prefWidth="90"/>
+            <TableColumn fx:id="colCanceladas" text="Canceladas" prefWidth="90"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="70"/>
+            <TableColumn fx:id="colOcupacion" text="Ocupación" prefWidth="100"/></columns>
+    </TableView>
+    <Label text="Reservas aprobadas por hora" styleClass="seccion"/>
+    <BarChart fx:id="graficoHoras" legendVisible="false" prefHeight="230" animated="false">
+        <xAxis><CategoryAxis label="Hora de inicio"/></xAxis>
+        <yAxis><NumberAxis label="Reservas"/></yAxis>
+    </BarChart>
+</VBox>
