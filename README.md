@@ -29,6 +29,7 @@ reserva-laboratorios/
 ├── db.properties.example   Plantilla de conexión (la real no se versiona)
 ├── src/                    Código de la aplicación (main y test)
 ├── web-prototipo/          Prototipo HTML/CSS/JS de la Tarea 12 (exploración, no es la aplicación final)
+├── db-backup/              Respaldo .bak de la base ReservaLab
 ├── docs/
 │   ├── backlog.md          Product backlog inicial
 │   ├── requisitos.md       Requisitos funcionales y no funcionales
@@ -209,6 +210,47 @@ Los scripts de `sql/` se ejecutan **en orden numérico** en SQL Server (por ejem
 3. `02_tablas_equipo_reserva.sql`
 4. `03_indice_reserva_aprobada.sql`
 5. `04_datos_demo.sql` (datos de prueba; se puede ejecutar varias veces)
+
+## Backup de la base de datos
+
+La carpeta `db-backup/` contiene el respaldo completo de la base `ReservaLab` en formato `.bak` de SQL Server: `db-backup/ReservaLab.bak`. Incluye las tablas, el índice único de reservas aprobadas y los datos de demostración (usuarios, laboratorios y equipos).
+
+Sirve para recuperar la base sin ejecutar los scripts de `sql/`, por ejemplo al instalar el sistema en otra computadora.
+
+### Restaurar el backup
+
+1. Copiar `db-backup/ReservaLab.bak` a una carpeta que el servicio de SQL Server pueda leer, por ejemplo `C:\Users\Public\` (si se restaura desde una carpeta personal, SQL Server puede responder *Access denied*).
+2. Abrir SSMS, conectarse a la instancia y abrir una consulta nueva.
+3. Ver los nombres lógicos de los archivos del backup:
+   ```sql
+   RESTORE FILELISTONLY FROM DISK = 'C:\Users\Public\ReservaLab.bak';
+   ```
+4. Restaurar la base. Si ya existe una base `ReservaLab`, se reemplaza:
+   ```sql
+   RESTORE DATABASE ReservaLab
+   FROM DISK = 'C:\Users\Public\ReservaLab.bak'
+   WITH REPLACE, RECOVERY, STATS = 10;
+   ```
+   Si el paso anterior falla porque las rutas de los archivos no existen en esa computadora, agregar un `MOVE` por cada archivo, con los nombres lógicos del paso 3:
+   ```sql
+   RESTORE DATABASE ReservaLab
+   FROM DISK = 'C:\Users\Public\ReservaLab.bak'
+   WITH MOVE 'NOMBRE_LOGICO_DATOS' TO 'C:\Datos\ReservaLab.mdf',
+        MOVE 'NOMBRE_LOGICO_LOG'   TO 'C:\Datos\ReservaLab_log.ldf',
+        REPLACE, RECOVERY, STATS = 10;
+   ```
+5. Crear el usuario de la aplicación si no existe (`reservalab_app`) y dar acceso a la base, y configurar `db.properties` como se explica en *Cómo compilar y ejecutar*.
+6. Verificar: `SELECT COUNT(*) FROM Usuario;` debe devolver los usuarios de demostración, y la aplicación debe permitir iniciar sesión con ellos.
+
+### Generar un backup nuevo
+
+```sql
+BACKUP DATABASE ReservaLab
+TO DISK = 'C:\Users\Public\ReservaLab.bak'
+WITH INIT, FORMAT, NAME = 'ReservaLab completo', STATS = 10;
+```
+
+Después copiar `C:\Users\Public\ReservaLab.bak` a `db-backup/` y subirlo con un commit. SQL Server no puede escribir directamente en carpetas personales como *Documentos*, por eso se genera en `C:\Users\Public\` (existe en todo Windows) y se copia.
 
 ## Documentación
 
