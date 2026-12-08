@@ -39,7 +39,7 @@ reserva-laboratorios/
 │   ├── especificacion-casos-de-uso.md  Fichas textuales de los 11 casos de uso
 │   ├── diagramas/          Los 7 diagramas UML (imágenes y fuentes) y el .vpp de Visual Paradigm
 │   ├── instalacion-en-otra-pc.md  Empaquetado .jar e instalación en otro equipo
-│   ├── Grupo3_..._ProyectoSoftware.docx / .pdf  Documento de sustentación
+│   ├── Grupo6_..._ProyectoSoftware.docx / .pdf  Documento de sustentación
 │   ├── plan-de-fases.md    Plan de las cuatro fases (RUP)
 │   ├── arquitectura-y-stack.md  Arquitectura web explorada en la Tarea 12
 │   └── img/
