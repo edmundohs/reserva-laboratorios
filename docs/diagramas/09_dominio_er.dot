@@ -1,0 +1,14 @@
+digraph er {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=14, nodesep=0.6, ranksep=1.0, pad=0.3, labelloc=t, label="Diagrama de dominio (E/R) - Base de datos ReservaLab"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=plaintext];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#1F3864", arrowhead=none, penwidth=1.3];
+  Usuario [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1F3864"><font color="white"><b>Usuario</b></font></td></tr><tr><td align="left"><b>PK UsuarioID</b> INT<br align="left"/>nombres, apellidos VARCHAR(60)<br align="left"/>correo VARCHAR(100) UNIQUE<br align="left"/>passwordHash VARCHAR(255)<br align="left"/>rol VARCHAR(15) CHECK<br align="left"/>intentosFallidos TINYINT<br align="left"/>bloqueado, activo BIT<br align="left"/></td></tr></table>>];
+  Laboratorio [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1F3864"><font color="white"><b>Laboratorio</b></font></td></tr><tr><td align="left"><b>PK LaboratorioID</b> INT<br align="left"/>codigo VARCHAR(10) UNIQUE<br align="left"/>nombre VARCHAR(100)<br align="left"/>ubicacion VARCHAR(100)<br align="left"/>capacidad TINYINT CHECK &gt; 0<br align="left"/><b>FK EncargadoID</b> INT<br align="left"/>activo BIT<br align="left"/></td></tr></table>>];
+  Equipo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1F3864"><font color="white"><b>Equipo</b></font></td></tr><tr><td align="left"><b>PK EquipoID</b> INT<br align="left"/><b>FK LaboratorioID</b> INT<br align="left"/>codigo VARCHAR(20) UNIQUE<br align="left"/>nombre VARCHAR(100)<br align="left"/>activo BIT<br align="left"/></td></tr></table>>];
+  Reserva [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#1F3864"><font color="white"><b>Reserva</b></font></td></tr><tr><td align="left"><b>PK ReservaID</b> INT<br align="left"/><b>FK EstudianteID</b> INT<br align="left"/><b>FK LaboratorioID</b> INT<br align="left"/>fecha DATE<br align="left"/>horaInicio, horaFin TIME(0)<br align="left"/>estado VARCHAR(10) CHECK<br align="left"/>motivoRechazo VARCHAR(200)<br align="left"/>fechaSolicitud, fechaDecision DATETIME<br align="left"/><b>FK DecididoPorID</b> INT (NULL)<br align="left"/>UX_Reserva_Aprobada (indice unico filtrado)<br align="left"/></td></tr></table>>];
+  Usuario -> Laboratorio [taillabel="1", headlabel="*", label="encarga"];
+  Laboratorio -> Equipo [taillabel="1", headlabel="*", label="tiene"];
+  Usuario -> Reserva [taillabel="1", headlabel="*", label="solicita"];
+  Laboratorio -> Reserva [taillabel="1", headlabel="*", label="es reservado en"];
+  Usuario -> Reserva [taillabel="0..1", headlabel="*", label="decide", style=dashed];
+}

@@ -1,0 +1,46 @@
+digraph componentes {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=14, nodesep=0.35, ranksep=0.7, pad=0.3, labelloc=t, compound=true,
+         label="Diagrama de componentes - Sistema de Reserva de Laboratorios"];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=component, style="filled", fillcolor="#DCE6F1", color="#1F3864", penwidth=1.5, margin="0.2,0.14"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#1F3864", arrowhead=vee, penwidth=1.2];
+
+  subgraph cluster_pc {
+    labeljust=l; label="Equipo del usuario (JDK 21)"; style="rounded,dashed"; color="#7F7F7F"; fontname="DejaVu Sans"; fontsize=12;
+    subgraph cluster_app {
+      labeljust=l; label="Aplicacion de escritorio: reserva-laboratorios-0.1.0.jar (con sus bibliotecas)"; style="rounded"; color="#1F3864"; fontname="DejaVu Sans"; fontsize=12; penwidth=1.6;
+      vistas [label="Vistas FXML\n+ app.css\n<<Vista>>", fillcolor="#FDF2D0"];
+      ctrl   [label="Controladores\nJavaFX\n<<Controlador>>", fillcolor="#FDF2D0"];
+      nav    [label="Navegador, Mensajes,\nFormato, Tablas\n<<ui>>", fillcolor="#FDF2D0"];
+      serv   [label="Servicios de negocio\nAuth, Reserva, Catalogo,\nUsuario, Reporte"];
+      notif  [label="Notificador\n(NotificadorLog)", fillcolor="#EDEDED"];
+      dao    [label="DAO\nPreparedStatement\n+ Conexion"];
+      modelo [label="Modelo\ndel dominio", fillcolor="#E2EFDA"];
+      hash   [label="PasswordHasher\n(bcrypt)", fillcolor="#EDEDED"];
+      jfx  [label="JavaFX 21\ncontrols + fxml", fillcolor="#EDEDED"];
+      jdbc [label="mssql-jdbc\n12.8.1", fillcolor="#EDEDED"];
+      jbc  [label="jBCrypt 0.4", fillcolor="#EDEDED"];
+    }
+    cfg  [label="db.properties\n(configuracion local)", shape=note, fillcolor="#FFFFFF"];
+  }
+  subgraph cluster_srv {
+    label="Servidor SQL Server 2019+"; style="rounded,dashed"; color="#7F7F7F"; fontname="DejaVu Sans"; fontsize=12;
+    bd [label="Base ReservaLab\nUsuario, Laboratorio,\nEquipo, Reserva\n+ indice UX_Reserva_Aprobada", shape=cylinder, fillcolor="#F4CCCC"];
+    bak [label="db-backup/\nReservaLab.bak", shape=note, fillcolor="#FFFFFF"];
+  }
+
+  vistas -> ctrl [label="fx:controller"];
+  ctrl -> nav;
+  ctrl -> serv [label="invoca"];
+  ctrl -> jfx [style=dashed, label="usa"];
+  vistas -> jfx [style=dashed];
+  serv -> dao;
+  serv -> notif [label="CU-08"];
+  serv -> hash;
+  hash -> jbc [style=dashed];
+  serv -> modelo [style=dotted];
+  dao -> modelo [style=dotted];
+  dao -> jdbc [style=dashed, label="JDBC"];
+  dao -> cfg [style=dashed, label="lee"];
+  jdbc -> bd [label="TCP 1433"];
+  bd -> bak [style=dotted, arrowhead=none, label="BACKUP / RESTORE"];
+}

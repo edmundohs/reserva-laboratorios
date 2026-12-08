@@ -1,0 +1,18 @@
+digraph clases {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=14, nodesep=0.35, ranksep=0.8, pad=0.3, labelloc=t, splines=polyline,
+         label="Diagrama de clases (1/2) - Modelo del dominio"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=plaintext];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#1F3864", arrowhead=vee, penwidth=1.1];
+
+  Usuario [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#E2EFDA"><tr><td><b>Usuario</b><br/>«record»</td></tr><hr/><tr><td align="left">id: int<br align="left"/>nombres, apellidos, correo: String<br align="left"/>rol: Rol<br align="left"/>activo, bloqueado: boolean<br align="left"/></td></tr><hr/><tr><td align="left">nombreCompleto(): String<br align="left"/></td></tr></table>>];
+  Rol [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#E2EFDA"><tr><td><b>Rol</b><br/>«enum»</td></tr><hr/><tr><td align="left">ESTUDIANTE<br align="left"/>ENCARGADO<br align="left"/>ADMINISTRADOR<br align="left"/></td></tr></table>>];
+  Laboratorio [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#E2EFDA"><tr><td><b>Laboratorio</b><br/>«record»</td></tr><hr/><tr><td align="left">id: int<br align="left"/>codigo, nombre, ubicacion: String<br align="left"/>capacidad: int<br align="left"/>encargadoId: int<br align="left"/>activo: boolean<br align="left"/></td></tr></table>>];
+  Equipo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#E2EFDA"><tr><td><b>Equipo</b><br/>«record»</td></tr><hr/><tr><td align="left">id, laboratorioId: int<br align="left"/>codigo, nombre: String<br align="left"/>activo: boolean<br align="left"/></td></tr></table>>];
+  Reserva [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#E2EFDA"><tr><td><b>Reserva</b><br/>«record»</td></tr><hr/><tr><td align="left">id, estudianteId, laboratorioId: int<br align="left"/>fecha: LocalDate<br align="left"/>horaInicio, horaFin: LocalTime<br align="left"/>estado: EstadoReserva<br align="left"/>motivoRechazo: String<br align="left"/></td></tr></table>>];
+  EstadoReserva [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#E2EFDA"><tr><td><b>EstadoReserva</b><br/>«enum»</td></tr><hr/><tr><td align="left">PENDIENTE<br align="left"/>APROBADA<br align="left"/>RECHAZADA<br align="left"/>CANCELADA<br align="left"/></td></tr></table>>];
+  Usuario -> Rol; Reserva -> EstadoReserva;
+  Reserva -> Usuario [arrowhead=none, label="1 estudiante", fontsize=8];
+  Reserva -> Laboratorio [arrowhead=none, label="1 laboratorio", fontsize=8];
+  Equipo -> Laboratorio [arrowhead=none, label="* pertenece a 1", fontsize=8];
+  Laboratorio -> Usuario [arrowhead=none, label="1 encargado", fontsize=8];
+}

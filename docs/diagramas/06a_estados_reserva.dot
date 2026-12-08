@@ -1,0 +1,17 @@
+digraph est {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=14, nodesep=0.7, ranksep=1.3, pad=0.3, labelloc=t, label="Diagrama de estados - Reserva"];
+  node  [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#DCE6F1", color="#1F3864", penwidth=1.6, margin="0.3,0.2"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#1F3864", arrowhead=vee, penwidth=1.3];
+  ini [shape=circle, label="", width=0.25, style=filled, fillcolor="#1F3864"];
+  fin [shape=doublecircle, label="", width=0.25, style=filled, fillcolor="#1F3864"];
+  Pendiente; Aprobada [fillcolor="#E2EFDA"]; Rechazada [fillcolor="#F4CCCC"]; Cancelada [fillcolor="#EDEDED"];
+  ini -> Pendiente [label="Solicitar reserva\n(CU-02)"];
+  Pendiente -> Aprobada [label="Aprobar (CU-04)\nbloquea el horario"];
+  Pendiente -> Rechazada [label="Rechazar con motivo\n(CU-04, CU-09)"];
+  Pendiente -> Rechazada [label="Otra solicitud del mismo\nhorario fue aprobada", style=dashed];
+  Pendiente -> Cancelada [label="Cancelar (CU-03)"];
+  Aprobada -> Cancelada [label="Cancelar antes de que\nempiece (CU-03)\nlibera el horario"];
+  Rechazada -> fin;
+  Cancelada -> fin;
+  Aprobada -> fin [label="El horario ya pasó"];
+}

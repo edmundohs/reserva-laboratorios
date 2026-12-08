@@ -40,3 +40,8 @@ application-local.properties
 secrets.*
 # ---- Configuracion local de base de datos ----
 db.properties
+# ---- Visual Paradigm ----
+*.lck
+*.vpp.bak_*
+# ---- Copias automaticas de Claude ----
+Claude outputs/

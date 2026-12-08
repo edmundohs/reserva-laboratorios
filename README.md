@@ -27,6 +27,7 @@ reserva-laboratorios/
 ├── .gitignore
 ├── pom.xml                 Configuración Maven
 ├── db.properties.example   Plantilla de conexión (la real no se versiona)
+├── scripts/                iniciar.bat: abre el .jar en Windows
 ├── src/                    Código de la aplicación (main y test)
 ├── web-prototipo/          Prototipo HTML/CSS/JS de la Tarea 12 (exploración, no es la aplicación final)
 ├── db-backup/              Respaldo .bak de la base ReservaLab
@@ -35,6 +36,10 @@ reserva-laboratorios/
 │   ├── requisitos.md       Requisitos funcionales y no funcionales
 │   ├── trazabilidad.md     Matrices de trazabilidad
 │   ├── casos-de-uso.md     Casos de uso y su especificación
+│   ├── especificacion-casos-de-uso.md  Fichas textuales de los 11 casos de uso
+│   ├── diagramas/          Los 7 diagramas UML (imágenes y fuentes) y el .vpp de Visual Paradigm
+│   ├── instalacion-en-otra-pc.md  Empaquetado .jar e instalación en otro equipo
+│   ├── Grupo6_..._ProyectoSoftware.docx / .pdf  Documento de sustentación
 │   ├── plan-de-fases.md    Plan de las cuatro fases (RUP)
 │   ├── arquitectura-y-stack.md  Arquitectura web explorada en la Tarea 12
 │   └── img/
@@ -60,7 +65,7 @@ reserva-laboratorios/
    cd reserva-laboratorios
    ```
 2. **Configurar el JDK 21** en IntelliJ: *File > Project Structure > Project > SDK = 21*. Esperar a que Maven descargue las dependencias (JavaFX 21, mssql-jdbc).
-3. **Crear la base de datos**: ejecutar en SSMS los scripts de `sql/` en orden (`00` a `04`, ver sección *Base de datos*). El script `04` crea los usuarios y laboratorios de demostración.
+3. **Crear la base de datos**: ejecutar en SSMS los scripts de `sql/` en orden (`00` a `05`, ver sección *Base de datos*). El script `04` crea los usuarios y laboratorios de demostración.
 4. **Crear la configuración local**: copiar `db.properties.example` como `db.properties` en la raíz y escribir la cadena de conexión, el usuario y la clave de SQL Server. Este archivo está en `.gitignore` y **no se sube**.
 5. **Compilar** (desde la terminal de IntelliJ o desde el panel Maven):
    ```bash
@@ -252,11 +257,25 @@ WITH INIT, FORMAT, NAME = 'ReservaLab completo', STATS = 10;
 
 Después copiar `C:\Users\Public\ReservaLab.bak` a `db-backup/` y subirlo con un commit. SQL Server no puede escribir directamente en carpetas personales como *Documentos*, por eso se genera en `C:\Users\Public\` (existe en todo Windows) y se copia.
 
+## Empaquetado (.jar) e instalación en otra PC
+
+El `pom.xml` genera un `.jar` ejecutable con todas las dependencias (`maven-shade-plugin`; clase principal `Launcher`).
+
+1. En IntelliJ: panel *Maven* → *Lifecycle* → `clean` y luego `package` (o `mvn clean package`). Resultado: `target/reserva-laboratorios-0.1.0.jar`.
+2. En la otra PC hacen falta **JDK 21** y **SQL Server**. Restaurar `db-backup/ReservaLab.bak` (ver *Backup de la base de datos*) y ejecutar `sql/05_usuario_aplicacion.sql` para crear el inicio de sesión `reservalab_app`.
+3. Poner en una misma carpeta el `.jar`, `scripts/iniciar.bat` y un `db.properties` (copia de `db.properties.example`) con los datos de esa PC.
+4. Doble clic en `iniciar.bat` o `java -jar reserva-laboratorios-0.1.0.jar`.
+
+La guía completa, con la prueba de aceptación y los problemas frecuentes, está en [docs/instalacion-en-otra-pc.md](docs/instalacion-en-otra-pc.md). El `.jar` no se versiona (`.gitignore`).
+
 ## Documentación
 
 - [Product backlog](docs/backlog.md)
 - [Requisitos](docs/requisitos.md)
 - [Trazabilidad](docs/trazabilidad.md)
 - [Casos de uso](docs/casos-de-uso.md)
+- [Especificación textual de los casos de uso](docs/especificacion-casos-de-uso.md)
+- [Diagramas UML](docs/diagramas/LEEME.md)
+- [Instalación en otra PC](docs/instalacion-en-otra-pc.md)
 - [Plan de fases](docs/plan-de-fases.md)
 - [Arquitectura web y stack](docs/arquitectura-y-stack.md)

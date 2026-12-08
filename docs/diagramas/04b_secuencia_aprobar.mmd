@@ -1,0 +1,22 @@
+%%{init: {"sequence":{"wrap":true,"width":150,"actorMargin":10,"messageMargin":36},'theme':'base','themeVariables':{'fontFamily':'DejaVu Sans','primaryColor':'#DCE6F1','primaryBorderColor':'#1F3864','lineColor':'#1F3864','primaryTextColor':'#000000','actorBkg':'#DCE6F1','actorBorder':'#1F3864','noteBkgColor':'#FDF2D0','noteBorderColor':'#7F6000','fontSize':'22px'}}}%%
+sequenceDiagram
+  actor EN as Encargado
+  participant SC as SolicitudesController
+  participant RS as ReservaService
+  participant RD as ReservaDAO
+  participant BD as SQL Server
+  participant NO as NotificadorLog
+  Note over EN,NO: CU-04 Aprobar solicitud (incluye CU-08 Notificar resultado)
+  EN->>SC: selecciona la solicitud y pulsa Aprobar
+  SC->>RS: aprobar(encargado, reservaId)
+  RS->>RS: valida rol, estado, laboratorio y hora
+  RS->>RD: aprobar(reservaId, encargadoId)
+  RD->>BD: BEGIN, UPDATE estado = Aprobada
+  RD->>BD: busca competidoras pendientes
+  RD->>BD: rechaza competidoras, COMMIT
+  BD-->>RD: confirmación
+  RD-->>RS: ids de solicitudes rechazadas
+  RS->>NO: notificar(reserva aprobada) [CU-08]
+  RS->>NO: notificar(cada competidora rechazada)
+  RS-->>SC: sin error
+  SC-->>EN: Solicitud aprobada, el horario quedó bloqueado
