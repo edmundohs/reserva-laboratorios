@@ -1,0 +1,22 @@
+digraph clases {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=14, nodesep=0.3, ranksep=0.7, pad=0.3, labelloc=t, splines=polyline,
+         label="Diagrama de clases (2/2) - Servicios y acceso a datos (DAO)"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=plaintext];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#1F3864", arrowhead=vee, penwidth=1.1];
+
+  ReservaService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#DCE6F1"><tr><td><b>ReservaService</b><br/>«service»</td></tr><hr/><tr><td align="left">horarios(labId, fecha, estId): List&lt;Horario&gt;<br align="left"/>solicitar(est, labId, fecha, inicio): Reserva<br align="left"/>cancelar(est, reservaId)<br align="left"/>aprobar(decisor, reservaId)<br align="left"/>rechazar(decisor, reservaId, motivo)<br align="left"/>pendientes(decisor): List&lt;Reserva&gt;<br align="left"/></td></tr></table>>];
+  AuthService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#DCE6F1"><tr><td><b>AuthService</b><br/>«service»</td></tr><hr/><tr><td align="left">iniciarSesion(correo, clave): Usuario<br align="left"/></td></tr></table>>];
+  CatalogoService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#DCE6F1"><tr><td><b>CatalogoService</b><br/>«service»</td></tr><hr/><tr><td align="left">crearLaboratorio(...), crearEquipo(...)<br align="left"/>setLaboratorioActivo(id, activo)<br align="left"/></td></tr></table>>];
+  UsuarioService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#DCE6F1"><tr><td><b>UsuarioService</b><br/>«service»</td></tr><hr/><tr><td align="left">crear(...), setActivo(...), desbloquear(id)<br align="left"/></td></tr></table>>];
+  ReporteService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#DCE6F1"><tr><td><b>ReporteService</b><br/>«service»</td></tr><hr/><tr><td align="left">usoPorLaboratorio(desde, hasta)<br align="left"/>usoPorHora(desde, hasta)<br align="left"/></td></tr></table>>];
+  Notificador [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#EDEDED"><tr><td><b>Notificador</b><br/>«interface»</td></tr><hr/><tr><td align="left">notificar(reserva, mensaje)<br align="left"/></td></tr></table>>];
+  NotificadorLog [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#EDEDED"><tr><td><b>NotificadorLog</b></td></tr></table>>];
+  ReservaDAO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FDF2D0"><tr><td><b>ReservaDAO</b><br/>«dao»</td></tr><hr/><tr><td align="left">insertar(...): int<br align="left"/>aprobar(reservaId, decididoPorId)<br align="left"/>cambiarEstado(...): boolean<br align="left"/>horasAprobadas(labId, fecha)<br align="left"/></td></tr></table>>];
+  UsuarioDAO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FDF2D0"><tr><td><b>UsuarioDAO</b><br/>«dao»</td></tr><hr/><tr><td align="left">buscarCuentaPorCorreo(correo)<br align="left"/>registrarFallo(id, maximo)<br align="left"/>insertar(...)<br align="left"/></td></tr></table>>];
+  LaboratorioDAO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FDF2D0"><tr><td><b>LaboratorioDAO</b><br/>«dao»</td></tr><hr/><tr><td align="left">listar(soloActivos), porId(id)<br align="left"/>insertar(...), actualizar(...)<br align="left"/></td></tr></table>>];
+  EquipoDAO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FDF2D0"><tr><td><b>EquipoDAO</b><br/>«dao»</td></tr><hr/><tr><td align="left">listarPorLaboratorio(labId)<br align="left"/>insertar(...), actualizarNombre(...)<br align="left"/></td></tr></table>>];
+  ReservaService -> ReservaDAO; ReservaService -> LaboratorioDAO;
+  AuthService -> UsuarioDAO; CatalogoService -> LaboratorioDAO; CatalogoService -> EquipoDAO;
+  UsuarioService -> UsuarioDAO; ReporteService -> ReservaDAO;
+  ReservaService -> Notificador; NotificadorLog -> Notificador [arrowhead=empty, style=dashed];
+}

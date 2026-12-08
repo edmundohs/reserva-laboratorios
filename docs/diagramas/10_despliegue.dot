@@ -1,0 +1,19 @@
+digraph despliegue {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=14, nodesep=0.35, ranksep=0.9, pad=0.3, labelloc=t, compound=true, label="Diagrama de despliegue - Sistema de Reserva de Laboratorios"];
+  node  [fontname="DejaVu Sans", fontsize=16, shape=box3d, style=filled, fillcolor="#DCE6F1", color="#1F3864", penwidth=1.5];
+  edge  [fontname="DejaVu Sans", fontsize=14, color="#1F3864", penwidth=1.5, arrowhead=none];
+  subgraph cluster_pc { label="<<dispositivo>> PC del usuario (Windows 10/11)"; style="rounded"; color="#1F3864"; fontname="DejaVu Sans"; labeljust=l; fontsize=15;
+    jre [label="<<entorno>>\nJDK/JRE 21", shape=box, fillcolor="#EDEDED"];
+    jar [label="<<artefacto>>\nreserva-laboratorios-0.1.0.jar\n(incluye JavaFX, mssql-jdbc, jBCrypt)", shape=component, fillcolor="#FDF2D0"];
+    cfg [label="<<artefacto>>\ndb.properties", shape=note, fillcolor="#FFFFFF"];
+    bat [label="<<artefacto>>\niniciar.bat", shape=note, fillcolor="#FFFFFF"];
+    bat -> jar [style=dashed, arrowhead=vee, label="java -jar"]; jar -> jre [style=dashed, arrowhead=vee, label="se ejecuta en"]; jar -> cfg [style=dashed, arrowhead=vee, label="lee"];
+  }
+  subgraph cluster_srv { label="<<dispositivo>> Servidor de base de datos (Windows)"; style="rounded"; color="#1F3864"; fontname="DejaVu Sans"; labeljust=l; fontsize=15;
+    sql [label="<<entorno>>\nSQL Server 2019+\n(TCP 1433)", shape=box, fillcolor="#EDEDED"];
+    bd [label="<<artefacto>>\nBase ReservaLab", shape=cylinder, fillcolor="#F4CCCC"];
+    bak [label="<<artefacto>>\ndb-backup/ReservaLab.bak", shape=note, fillcolor="#FFFFFF"];
+    sql -> bd [style=dashed, arrowhead=vee, label="aloja"]; bak -> bd [style=dashed, arrowhead=vee, label="RESTORE"];
+  }
+  jar -> sql [label="JDBC (mssql-jdbc)\nTCP 1433", ltail=cluster_pc, lhead=cluster_srv, fontsize=14, penwidth=2];
+}

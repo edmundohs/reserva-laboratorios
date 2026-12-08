@@ -1,0 +1,26 @@
+%%{init: {"sequence":{"wrap":true,"width":150,"actorMargin":10,"messageMargin":36},'theme':'base','themeVariables':{'fontFamily':'DejaVu Sans','primaryColor':'#DCE6F1','primaryBorderColor':'#1F3864','lineColor':'#1F3864','primaryTextColor':'#000000','actorBkg':'#DCE6F1','actorBorder':'#1F3864','noteBkgColor':'#FDF2D0','noteBorderColor':'#7F6000','fontSize':'22px'}}}%%
+sequenceDiagram
+  actor E as Estudiante
+  participant EC as EstudianteController
+  participant RS as ReservaService
+  participant RD as ReservaDAO
+  participant BD as SQL Server
+  Note over E,BD: CU-02 Solicitar reserva (incluye CU-07 Validar disponibilidad)
+  E->>EC: elige horario libre y pulsa Solicitar
+  EC->>E: pide confirmación
+  E->>EC: Aceptar
+  EC->>RS: solicitar(estudiante, laboratorioId, fecha, inicio)
+  RS->>RS: valida rol, laboratorio, bloque y hora
+  RS->>RD: horasAprobadas(laboratorioId, fecha) [CU-07]
+  RD->>BD: SELECT (PreparedStatement)
+  BD-->>RD: horas ya aprobadas
+  alt horario ocupado o solicitud duplicada
+    RS-->>EC: NegocioException (mensaje)
+    EC-->>E: muestra el error
+  else horario libre
+    RS->>RD: insertar(estudianteId, laboratorioId, fecha, inicio, fin)
+    RD->>BD: INSERT con estado Pendiente
+    BD-->>RD: ReservaID
+    RS-->>EC: Reserva (Pendiente)
+    EC-->>E: Solicitud enviada, queda Pendiente
+  end

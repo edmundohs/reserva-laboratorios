@@ -1,0 +1,34 @@
+digraph paquetes {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=14, nodesep=0.6, ranksep=0.9, pad=0.3, labelloc=t,
+         label="Diagrama de paquetes - com.uni.reservalab"];
+  node  [fontname="DejaVu Sans", fontsize=12, shape=tab, style="filled", fillcolor="#DCE6F1", color="#1F3864", penwidth=1.6, margin="0.25,0.18"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#1F3864", style=dashed, arrowhead=vee, penwidth=1.3];
+
+  vista [label="view\n(FXML + app.css)\nVista", fillcolor="#FDF2D0"];
+  controller [label="controller\nControlador\n(9 controladores)", fillcolor="#FDF2D0"];
+  ui [label="ui\n(Navegador, Mensajes,\nFormato, Tablas)", fillcolor="#FDF2D0"];
+  session [label="session\n(Sesion)"];
+  service [label="service\nReglas de negocio\n(5 servicios + Notificador)"];
+  dao [label="dao\nAcceso a datos\n(Conexion + 4 DAO)"];
+  model [label="model\nModelo del dominio\n(registros y enumeraciones)", fillcolor="#E2EFDA"];
+  app [label="App\n(punto de entrada JavaFX)", fillcolor="#EDEDED"];
+  bd [label="SQL Server\nBase ReservaLab", shape=cylinder, fillcolor="#F4CCCC", margin="0.2,0.2"];
+  jdbc [label="mssql-jdbc\n(JDBC)", shape=component, fillcolor="#EDEDED"];
+
+  app -> ui;
+  vista -> controller [label="fx:controller", style=dotted];
+  controller -> service [label=" invoca"];
+  controller -> ui;
+  controller -> session;
+  controller -> model;
+  ui -> service [constraint=false];
+  ui -> model [constraint=false];
+  session -> model;
+  service -> dao;
+  service -> model;
+  dao -> model;
+  dao -> jdbc;
+  jdbc -> bd [style=solid, label=" TCP 1433"];
+  {rank=same; vista; app}
+  {rank=same; ui; session}
+}
